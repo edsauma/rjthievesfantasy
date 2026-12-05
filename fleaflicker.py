@@ -54,6 +54,8 @@ def get_my_team(league_id: str, team_id: str) -> list[dict]:
                 "position_options": options,
                 "ranking_position": positions.ranking_position(primary),
                 "team": pro.get("proTeamAbbreviation"),
+                # A API só envia o campo para novatos (ausente = não é novato)
+                "is_rookie": bool(pro.get("isRookie")),
             })
     return team
 
@@ -100,5 +102,6 @@ def get_free_agents(league_id: str, raw_positions_list: list[str], results_per_p
                 "position_options": options,
                 "ranking_position": positions.ranking_position(primary),
                 "team": pro.get("proTeamAbbreviation"),
+                "is_rookie": bool(pro.get("isRookie")),
             })
     return free_agents

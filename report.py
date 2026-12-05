@@ -16,6 +16,7 @@ STYLE = """
   .pos-badge { display:inline-block; background:#eef; border-radius: 6px; padding: 1px 8px; font-size: 0.76rem; font-weight:600; white-space:nowrap; }
   .pos-badge-drop { display:inline-block; background:#d1242f; color:#fff; border-radius: 6px; padding: 1px 8px; font-size: 0.76rem; font-weight:700; white-space:nowrap; }
   .reserve-marker { color:#bbb; margin-right:4px; }
+  .rookie-badge { display:inline-block; margin-left:6px; padding:0 6px; border-radius:999px; background:#fff3c4; color:#7a5b00; font-size:0.72rem; font-weight:700; white-space:nowrap; vertical-align:middle; }
 
   /* Reservas como subgrupo expansível (CSS puro) */
   details.reserves-toggle { border: none; padding: 0; margin: 0; }
@@ -73,8 +74,10 @@ def _player_row(p, extra_pos_cell=None):
         title = f' title="Rank {gap} posições melhor que seu pior jogador nessa categoria"' if gap else ""
         badge = f'<span class="flag-badge flag-add-badge"{title}>↑</span>'
     pos_cell = f"<td>{extra_pos_cell}</td>" if extra_pos_cell is not None else ""
+    rookie = ('<span class="rookie-badge" title="Novato (rookie)">🎓 Novato</span>'
+              if p.get("is_rookie") else "")
     return (f"<tr{row_class}>{pos_cell}"
-            f"<td>{badge}{p['name']} <small>({p.get('team') or '?'})</small></td>"
+            f"<td>{badge}{p['name']} <small>({p.get('team') or '?'})</small>{rookie}</td>"
             f"<td>{_rank_cell(p['rank'])}</td></tr>")
 
 
@@ -126,13 +129,8 @@ def _free_agents_block(free_agents: list[dict]) -> str:
     order = []
     for p in free_agents:
         # Jogadores com elegibilidade dupla (ex: "EDR/IL") aparecem em CADA
-        # uma das listagens correspondentes, não só na posição "principal".
-        # A posição "principal" (p["position"]) já reflete, quando aplicável,
-        # a categoria do FantasyPros onde o jogador tem o melhor rank (ver
-        # analyzer.attach_ranks) — por isso ela também entra no conjunto de
-        # grupos, mesmo quando não está entre as opções de elegibilidade da
-        # própria plataforma.
-        raw_options = (p.get("position_options") or []) + [p["position"]]
+        # uma das listagens correspondentes, não só na posição "principal"
+        raw_options = p.get("position_options") or [p["position"]]
         groups_for_player = {positions.display_group(opt) for opt in raw_options}
         for group in groups_for_player:
             if group not in by_pos:
@@ -207,7 +205,7 @@ def render(results: list[dict]) -> str:
 </head>
 <body>
   <h1>🏈 Fantasy Football Dashboard</h1>
-  <div class="updated">Atualizado automaticamente em {now} · <span class="flag-badge flag-drop-badge">↓</span> considere trocar · <span class="flag-badge flag-add-badge">↑</span> melhor opção disponível</div>
+  <div class="updated">Atualizado automaticamente em {now} · <span class="flag-badge flag-drop-badge">↓</span> considere trocar · <span class="flag-badge flag-add-badge">↑</span> melhor opção disponível · <span class="rookie-badge">🎓 Novato</span> rookie (Fleaflicker)</div>
   <div class="tabset">
     {radios}
     <div class="tab-labels">{labels}</div>
