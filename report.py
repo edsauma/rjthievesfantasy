@@ -74,7 +74,7 @@ def _player_row(p, extra_pos_cell=None):
         title = f' title="Rank {gap} posições melhor que seu pior jogador nessa categoria"' if gap else ""
         badge = f'<span class="flag-badge flag-add-badge"{title}>↑</span>'
     pos_cell = f"<td>{extra_pos_cell}</td>" if extra_pos_cell is not None else ""
-    rookie = ('<span class="rookie-badge" title="Novato (rookie)">🎓 Novato</span>'
+    rookie = ('<span class="rookie-badge" title="Novato (rookie)">🎓</span>'
               if p.get("is_rookie") else "")
     return (f"<tr{row_class}>{pos_cell}"
             f"<td>{badge}{p['name']} <small>({p.get('team') or '?'})</small>{rookie}</td>"
@@ -205,7 +205,7 @@ def render(results: list[dict]) -> str:
 </head>
 <body>
   <h1>🏈 Fantasy Football Dashboard</h1>
-  <div class="updated">Atualizado automaticamente em {now} · <span class="flag-badge flag-drop-badge">↓</span> considere trocar · <span class="flag-badge flag-add-badge">↑</span> melhor opção disponível · <span class="rookie-badge">🎓 Novato</span> rookie (Fleaflicker)</div>
+  <div class="updated">Atualizado automaticamente em {now} · <span class="flag-badge flag-drop-badge">↓</span> considere trocar · <span class="flag-badge flag-add-badge">↑</span> melhor opção disponível · <span class="rookie-badge">🎓</span> rookie (Fleaflicker)</div>
   <div class="tabset">
     {radios}
     <div class="tab-labels">{labels}</div>
